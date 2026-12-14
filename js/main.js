@@ -157,14 +157,26 @@
     document.title = timer ? `${t} · TO DO` : "¿Qué hay pa' hacer hoy? | TO DO";
   };
   function parar() { clearInterval(timer); timer = null; $('#pomoInicio').textContent = 'Iniciar'; }
+  // El audio se prepara con el clic en "Iniciar": los navegadores bloquean el sonido sin interacción
+  let audio = null;
+  function sonar() {
+    if (!audio) return;
+    const osc = audio.createOscillator(), vol = audio.createGain();
+    osc.frequency.value = 880;
+    vol.gain.value = 0.2;
+    osc.connect(vol).connect(audio.destination);
+    osc.start();
+    osc.stop(audio.currentTime + 0.8);
+  }
   function fin() {
     parar(); seg = modo * 60; pintarReloj();
     if (modo === 25) { pomos++; guardar(hoyKey, pomos); $('#pomoCont').textContent = pomos; }
-    try { new (window.AudioContext || window.webkitAudioContext)().createOscillator(); } catch (e) {}
+    sonar();
     alert(modo === 25 ? '¡Pomodoro terminado! Toma un descanso.' : 'Descanso terminado. ¡A trabajar!');
   }
   $('#pomoInicio').addEventListener('click', () => {
     if (timer) { parar(); pintarReloj(); return; }
+    try { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
     $('#pomoInicio').textContent = 'Pausar';
     timer = setInterval(() => { seg--; pintarReloj(); if (seg <= 0) fin(); }, 1000);
   });
