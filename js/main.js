@@ -117,6 +117,13 @@
     bootstrap.Modal.getInstance(modalEl).hide();
     pintarTareas();
   });
+  // No se pueden crear tareas en días pasados. Se calcula al abrir el formulario
+  // por si la página quedó abierta de un día para otro.
+  modalEl.addEventListener('show.bs.modal', () => {
+    const fecha = $('#tFecha');
+    fecha.min = iso(new Date());
+    if (fecha.value < fecha.min) fecha.value = fecha.min;
+  });
   modalEl.addEventListener('shown.bs.modal', () => $('#tTitulo').focus());
 
   /* ---------- Calendario ---------- */
