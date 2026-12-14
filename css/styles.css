@@ -28,7 +28,6 @@ button{font-family:inherit}
 .caja{border:1px solid var(--line);border-radius:20px;padding:1.5rem;transition:.3s}
 .caja:hover{border-color:var(--fg)}
 
-/* Calendario */
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.85rem}
 .cal .dow{color:var(--mut);font-size:.7rem;text-transform:uppercase;padding-bottom:.3rem}
 .cal button{position:relative;aspect-ratio:1;border:1px solid transparent;border-radius:50%;background:none;color:var(--fg);transition:.2s;padding:0}
@@ -40,12 +39,10 @@ button{font-family:inherit}
 .btn-mes:hover{background:var(--fg);color:var(--bg)}
 .btn-link-b{background:none;border:0;color:var(--mut);font-size:.8rem;border-bottom:1px solid var(--mut);padding:0}
 
-/* Pomodoro */
 .pill{background:none;border:1px solid var(--line);color:var(--fg);border-radius:50px;padding:.3rem .9rem;font-size:.8rem;transition:.3s}
 .pill:hover,.pill.activo{background:var(--fg);color:var(--bg)}
 .reloj{font-weight:900;font-size:4rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
 
-/* Crear / tareas */
 .btn-nueva{background:none;border:2px dashed var(--fg);color:var(--fg);border-radius:20px;padding:1.6rem;font-size:1.3rem;font-weight:700;transition:.3s}
 .btn-nueva:hover{background:var(--fg);color:var(--bg);border-style:solid}
 .tarjeta{border:1px solid var(--line);border-radius:20px;padding:1.6rem;height:100%;min-height:170px;display:flex;flex-direction:column;transition:.4s;cursor:pointer}
@@ -67,7 +64,6 @@ button{font-family:inherit}
 .stat span{font-size:.85rem;color:var(--mut)}
 .stat:hover span{color:var(--bg)}
 
-/* Modal */
 .caja-modal{background:var(--bg);color:var(--fg);border:1px solid var(--fg);border-radius:24px}
 body:not(.claro) .btn-close{filter:invert(1)}
 .campo{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:12px}
